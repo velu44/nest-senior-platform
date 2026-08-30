@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FBF8F1;
+    color: #2B2A28;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: #E8A33D;
+    color: #2B2A28;
+  }
+}
+
+@layer components {
+  .nest-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-4 focus-visible:ring-terracotta-300/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-100;
+  }
+
+  .tap {
+    @apply transition-all duration-200 active:scale-[0.97];
+  }
+}
+
+/* Text size scale driven by root font-size */
+html[data-text="lg"] { font-size: 18px; }
+html[data-text="xl"] { font-size: 20px; }
+html[data-text="2xl"] { font-size: 22px; }
+
+/* High contrast theme */
+html[data-contrast="high"] body {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+html[data-contrast="high"] .hc-bg {
+  background-color: #FFFFFF !important;
+}
+html[data-contrast="high"] .hc-card {
+  background-color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
+html[data-contrast="high"] .hc-text {
+  color: #000000 !important;
+}
+html[data-contrast="high"] .hc-accent {
+  background-color: #C36A4B !important;
+  color: #FFFFFF !important;
+}
+
+/* Reduced motion */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+html[data-motion="reduced"] { scroll-behavior: auto; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #F5EFE3; }
+::-webkit-scrollbar-thumb { background: #E0D2B4; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #C36A4B; }
